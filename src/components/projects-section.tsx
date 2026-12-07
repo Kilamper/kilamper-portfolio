@@ -82,13 +82,13 @@ function ProjectCard({
         big ? 'md:col-span-2 lg:col-span-6 lg:flex-row border-primary-darker/40' : spanClass
       } ${big ? '' : 'border-outline'}`}
     >
-      <div className={`relative overflow-hidden ${big ? 'h-56 lg:h-auto lg:min-h-80 lg:w-[58%] lg:shrink-0' : 'h-44'}`}>
+      <div className={`relative overflow-hidden aspect-[21/10] ${big ? 'lg:w-[58%] lg:shrink-0' : ''}`}>
         <Image
           src={project.image}
           alt={project.title}
           fill
           sizes={big ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
         <div className="absolute top-3 left-3 flex gap-2">
@@ -203,7 +203,7 @@ export function ProjectsSection() {
               key={`${filter}-${project.id}`}
               project={project}
               index={index}
-              big={hasBig && index === 0}
+              big={(hasBig && index === 0) || visible.length === 1}
               spanClass={SPAN_CLASSES[spanFor(index)] ?? 'lg:col-span-2'}
             />
           ))}

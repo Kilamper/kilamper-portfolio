@@ -20,6 +20,8 @@ const experiences: Experience[] = experienceData.experience
 
 function TimelineItem({ experience, index, t }: { experience: Experience; index: number; t: Translate }) {
   const { id, active, company, logo, link, git } = experience
+  const tasksKey = `exp.tasks.${id}`
+  const tasks = t(tasksKey) !== tasksKey ? t(tasksKey) : ''
 
   return (
     <Reveal x={-40} y={0} delay={index * 0.08} className="relative pl-10 pb-10 last:pb-0">
@@ -86,6 +88,12 @@ function TimelineItem({ experience, index, t }: { experience: Experience; index:
 
             <p className="text-muted-foreground">{t(`exp.desc.${id}`)}</p>
 
+            {tasks && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-primary marker:text-primary">
+                <li>{tasks}</li>
+              </ul>
+            )}
+
             {link && (
               <a
                 href={link}
@@ -119,7 +127,7 @@ export function ExperienceTimeline({ t }: { t: Translate }) {
           subtitle={t('exp.subtitle')}
         />
 
-        <div className="relative max-w-4xl">
+        <div className="relative">
           {experiences.map((experience, index) => (
             <TimelineItem key={experience.id} experience={experience} index={index} t={t} />
           ))}

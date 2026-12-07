@@ -14,10 +14,10 @@
         },
         {
             "id": "guaguas",
-            "title": "Mapa Guaguas Municipales",
+            "title": "Mapa Guaguas",
             "image": "/img/mapa-guaguas.webp",
             "categories": ["web", "3d"],
-            "technologies": ["Three.js", "JavaScript", "HTML", "OpenStreetMap"],
+            "technologies": ["Three.js", "JavaScript", "OpenStreetMap"],
             "githubUrl": "https://github.com/Kilamper/Mapa-Guaguas",
             "demoUrl": "https://mapa-guaguas.vercel.app/",
             "downloadUrl": "",
