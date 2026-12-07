@@ -1,20 +1,19 @@
-"use client";
+import type { Translate } from '@/i18n/dictionaries'
+import { Kw, Punct, Str } from './code-text'
 
-import { useLanguage } from "./language-context";
-
-export function Footer() {
-  const { t } = useLanguage();
-  
+export function Footer({ t }: { t: Translate }) {
   return (
-    <footer className="py-8 px-6 border-t border-border border-outline bg-background/50">
-      <div className="max-w-7xl mx-auto text-center">
-        <p className="text-muted-foreground flex items-center justify-center gap-2 text-sm">
-          {t("footer.builtby")}
-        </p>
-        <p className="text-xs text-muted-foreground/60 mt-2 font-mono">
-          {t("footer.rights")}
+    <footer className="border-t border-outline bg-background/50 px-6 py-8">
+      <div className="mx-auto max-w-7xl text-center">
+        <p className="text-sm text-muted-foreground">{t('footer.builtby')}</p>
+        <p className="mt-2 font-mono text-xs text-muted-foreground/70">{t('footer.rights')}</p>
+        <p aria-hidden="true" className="mt-3 font-mono text-xs text-muted-foreground">
+          <Kw>console</Kw>
+          <Punct>.</Punct>log<Punct>(</Punct>
+          <Str>{`'${t('footer.log')}'`}</Str>
+          <Punct>)</Punct>
         </p>
       </div>
     </footer>
-  );
+  )
 }

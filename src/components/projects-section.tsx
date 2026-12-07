@@ -1,231 +1,214 @@
-"use client";
+'use client'
 
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import Image from "next/image";
-
-import {
-  IconBrandGithub,
-  IconExternalLink,
-  IconDownload
-} from "@tabler/icons-react";
-
-import projectsData from "../../data/projects.json";
-import { useLanguage } from "./language-context";
+import { useMemo, useState } from 'react'
+import Image from 'next/image'
+import { m } from 'framer-motion'
+import { IconBrandGithub, IconDownload, IconExternalLink } from '@tabler/icons-react'
+import projectsData from '../../data/projects.json'
+import { useLanguage } from './language-context'
+import { Kw } from './code-text'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
 interface Project {
-  title: string;
-  description: string;
-  image: string;
-  technologies: string[];
-  githubUrl: string;
-  demoUrl: string;
-  downloadUrl: string;
-  highlighted: boolean;
+  id: string
+  title: string
+  image: string
+  categories: string[]
+  technologies: string[]
+  githubUrl: string
+  demoUrl: string
+  downloadUrl: string
+  highlighted: boolean
+  thesis: boolean
 }
 
-const allProjects: Project[] = projectsData.projects;
+const allProjects: Project[] = projectsData.projects
 
-function ProjectCard({ project, index, showAll }: { project: Project; index: number; showAll: boolean }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
-  const { t } = useLanguage();
+const filters = ['all', 'web', '3d', 'mobile', 'java'] as const
+type Filter = (typeof filters)[number]
 
-  // Helper to map project description translations
-  const getProjectDescKey = (title: string) => {
-    switch (title.toLowerCase()) {
-      case "phobiaxperience": return "projects.desc.phobia";
-      case "mapa guaguas municipales": return "projects.desc.guaguas";
-      case "stellardive": return "projects.desc.stellar";
-      case "dbreeze": return "projects.desc.dbreeze";
-      case "textsnap": return "projects.desc.textsnap";
-      case "image viewer": return "projects.desc.imageviewer";
-      case "money calculator": return "projects.desc.money";
-      default: return "";
+const SPAN_CLASSES: Record<number, string> = {
+  2: 'lg:col-span-2',
+  3: 'lg:col-span-3',
+  6: 'lg:col-span-6',
+}
+
+// Column spans (out of 6) so every row of the grid is filled
+function layoutSpans(count: number): number[] {
+  const spans: number[] = []
+  let remaining = count
+
+  while (remaining > 0) {
+    if (remaining === 1) {
+      spans.push(6)
+      remaining = 0
+    } else if (remaining % 3 === 0) {
+      spans.push(...Array<number>(remaining).fill(2))
+      remaining = 0
+    } else if (remaining % 2 === 0) {
+      spans.push(...Array<number>(remaining).fill(3))
+      remaining = 0
+    } else {
+      spans.push(2, 2, 2)
+      remaining -= 3
     }
-  };
+  }
+  return spans
+}
 
-  const descKey = getProjectDescKey(project.title);
-  const translatedDescription = descKey ? t(descKey) : project.description;
+function ProjectCard({
+  project,
+  big,
+  spanClass,
+  index,
+}: {
+  project: Project
+  big: boolean
+  spanClass: string
+  index: number
+}) {
+  const { t } = useLanguage()
+
+  const linkClass =
+    'flex flex-1 items-center justify-center gap-2 rounded-md border border-primary-darker/40 py-1.5 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary-darker hover:text-white'
 
   return (
-    <motion.div
-      ref={ref}
-      layout
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-        y: 0
-      }}
-      exit={{
-        opacity: 0,
-        scale: 0.8,
-        y: -20
-      }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.05,
-        ease: "easeOut",
-        layout: { duration: 0.5, ease: "easeOut" }
-      }}
-      className="group bg-card border border-border rounded-2xl overflow-hidden border-outline hover:border-primary-darker transition-all duration-300"
+    <m.article
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.04, ease: 'easeOut' }}
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors duration-300 hover:border-primary-darker ${
+        big ? 'md:col-span-2 lg:col-span-6 lg:flex-row border-primary-darker/40' : spanClass
+      } ${big ? '' : 'border-outline'}`}
     >
-      {/* Imagen del proyecto */}
-      <div className="relative h-56 overflow-hidden">
+      <div className={`relative overflow-hidden aspect-[21/10] ${big ? 'lg:w-[58%] lg:shrink-0' : ''}`}>
         <Image
           src={project.image}
           alt={project.title}
-          layout="fill"
-          objectFit="cover"
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          fill
+          sizes={big ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'}
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </div>
-
-      {/* Contenido */}
-      <div className="p-6 space-y-4">
-        <h3 className="text-2xl text-foreground">{project.title}</h3>
-        <p className="text-muted-foreground">{translatedDescription}</p>
-
-        {/* Tecnologías */}
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech, i) => (
-            <span key={i} className="px-3 py-1 rounded-full text-xs bg-primary-darker/10 text-primary hover:bg-primary-darker/20 transition-colors duration-200">
-              {tech}
+        <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
+        <div className="absolute top-3 left-3 flex gap-2">
+          {project.highlighted && (
+            <span className="rounded-full bg-primary-darker px-3 py-1 font-mono text-[11px] text-white">
+              {t('projects.badge.featured')}
             </span>
-          ))}
-        </div>
-
-        {/* Enlaces */}
-        <div className="flex gap-3 pt-2">
-          <button
-            className="flex border-primary-darker text-primary hover:bg-primary-darker hover:text-white rounded-md py-1 w-full mx-auto items-center justify-center gap-4 font-bold cursor-pointer"
-            onClick={() => window.open(project.githubUrl, '_blank')}
-          >
-            <IconBrandGithub className="w-5 h-5" />
-            {t("projects.btn.code")}
-          </button>
-          {project.demoUrl && (
-            <button
-              className="flex border-primary-darker text-primary hover:bg-primary-darker hover:text-white rounded-md py-1 w-full mx-auto items-center justify-center gap-4 font-bold cursor-pointer"
-              onClick={() => window.open(project.demoUrl, '_blank')}
-            >
-              <IconExternalLink className="w-5 h-5" />
-              {t("projects.btn.demo")}
-            </button>)}
-          {project.downloadUrl && (
-            <button
-              className="flex border-primary-darker text-primary hover:bg-primary-darker hover:text-white rounded-md py-1 w-full mx-auto items-center justify-center gap-4 font-bold cursor-pointer"
-              onClick={() => window.open(project.downloadUrl, '_blank')}
-            >
-              <IconDownload className="w-5 h-5" />
-              {t("projects.btn.download")}
-            </button>)}
+          )}
+          {project.thesis && (
+            <span className="rounded-full border border-primary/40 bg-background/70 px-3 py-1 font-mono text-[11px] text-primary backdrop-blur">
+              {t('projects.badge.tfg')}
+            </span>
+          )}
         </div>
       </div>
-    </motion.div>
-  );
+
+      <div className={`flex flex-col gap-4 p-6 ${big ? 'lg:flex-1 lg:justify-center lg:p-10' : ''}`}>
+        <h3 className={`text-foreground ${big ? 'text-3xl' : 'text-2xl'}`}>{project.title}</h3>
+        <p className="text-muted-foreground">{t(`projects.desc.${project.id}`)}</p>
+
+        <ul className="flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-full bg-primary-darker/10 px-3 py-1 font-mono text-xs text-primary"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex gap-3 pt-1">
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <IconBrandGithub className="w-5 h-5" />
+            {t('projects.btn.code')}
+          </a>
+          {project.demoUrl && (
+            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <IconExternalLink className="w-5 h-5" />
+              {t('projects.btn.demo')}
+            </a>
+          )}
+          {project.downloadUrl && (
+            <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <IconDownload className="w-5 h-5" />
+              {t('projects.btn.download')}
+            </a>
+          )}
+        </div>
+      </div>
+    </m.article>
+  )
 }
 
 export function ProjectsSection() {
-  const [arrangedProjects, setArrangedProjects] = useState<Project[]>([]);
-  const [isClient, setIsClient] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const { t } = useLanguage()
+  const [filter, setFilter] = useState<Filter>('all')
 
-  // Función para organizar los proyectos: el resaltado y luego el resto de forma aleatoria
-  const arrangeProjects = () => {
-    if (allProjects.length === 0) return [];
+  const visible = useMemo(
+    () =>
+      allProjects
+        .filter((project) => filter === 'all' || project.categories.includes(filter))
+        .sort((a, b) => Number(b.highlighted) - Number(a.highlighted)),
+    [filter]
+  )
 
-    // Incluir proyecto resaltado ("highlighted": true)
-    const firstProject = allProjects.find(p => p.highlighted) || allProjects[0];
+  const hasBig = visible.length >= 2 && visible[0].highlighted
+  // The featured card takes a full row; the rest fill their own rows
+  const spans = layoutSpans(hasBig ? visible.length - 1 : visible.length)
+  const spanFor = (index: number) => (hasBig ? spans[index - 1] : spans[index])
 
-    // Si solo hay un proyecto, devolver solo ese
-    if (allProjects.length === 1) return [firstProject];
-
-    // Obtener el resto de proyectos (excluyendo el primero)
-    const remainingProjects = allProjects.filter(p => p.title !== firstProject.title);
-
-    // Desordenar todos los proyectos restantes de manera aleatoria
-    const shuffled = [...remainingProjects].sort(() => 0.5 - Math.random());
-
-    return [firstProject, ...shuffled];
-  };
-
-  useEffect(() => {
-    // Marcar que estamos en el cliente y organizar proyectos
-    setIsClient(true);
-    setArrangedProjects(arrangeProjects());
-  }, []);
-
-  // Durante SSR, mostrar solo el primer proyecto. En el cliente, mostrar 3 o todos dependiendo de showAll
-  const displayProjects = isClient
-    ? (showAll ? arrangedProjects : arrangedProjects.slice(0, 3))
-    : allProjects.slice(0, 1);
-
-  const handleToggleProjects = () => {
-    if (showAll) {
-      const element = document.getElementById("projects");
-      if (element) {
-        // Offset scroll for header slightly or just standard scrollIntoView
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-    setShowAll(!showAll);
-  };
-
-  const { t } = useLanguage();
+  const filterLabel = (value: Filter) => (value === 'java' ? 'Java' : t(`projects.filter.${value}`))
 
   return (
-    <section id="projects" className="py-20 px-6 bg-secondary/15">
+    <section id="projects" className="py-20 px-6 bg-secondary/10">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl mb-4 text-foreground">
-            {t("projects.title")} <span className="text-primary">{t("projects.title.highlight")}</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">{t("projects.subtitle")}</p>
-        </motion.div>
+        <SectionHeading
+          label={
+            <>
+              <Kw>ls</Kw> ./projects
+            </>
+          }
+          title={t('projects.title')}
+          highlight={t('projects.title.highlight')}
+          subtitle={t('projects.subtitle')}
+        />
 
-        <motion.div
-          layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {displayProjects.map((project, index) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={index}
-                showAll={showAll}
-              />
+        <Reveal>
+          <div role="group" aria-label={t('projects.filter.label')} className="mb-8 flex flex-wrap gap-2">
+            {filters.map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={filter === value}
+                aria-label={filterLabel(value)}
+                onClick={() => setFilter(value)}
+                className={`cursor-pointer rounded-full border px-4 py-1.5 font-mono text-xs transition-colors duration-200 ${
+                  filter === value
+                    ? 'border-primary-darker bg-primary-darker text-white'
+                    : 'border-outline text-muted-foreground hover:border-primary hover:text-primary'
+                }`}
+              >
+                {value}/
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        </Reveal>
 
-        {allProjects.length > 3 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mt-12"
-          >
-            <button
-              onClick={handleToggleProjects}
-              className="inline-flex items-center gap-2 bg-primary-darker text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition-all duration-300 cursor-pointer shadow-lg hover:shadow-xl hover:scale-[1.02]"
-            >
-              <i className={`fas fa-chevron-${showAll ? 'up' : 'down'}`}></i>
-              {showAll ? t("projects.btn.less") : t("projects.btn.all")}
-            </button>
-          </motion.div>
-        )}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {visible.map((project, index) => (
+            <ProjectCard
+              key={`${filter}-${project.id}`}
+              project={project}
+              index={index}
+              big={(hasBig && index === 0) || visible.length === 1}
+              spanClass={SPAN_CLASSES[spanFor(index)] ?? 'lg:col-span-2'}
+            />
+          ))}
+        </div>
       </div>
     </section>
-  );
+  )
 }

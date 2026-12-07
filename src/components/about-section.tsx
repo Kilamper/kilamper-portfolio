@@ -1,114 +1,131 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import {
-  IconDeviceTvOld,
-  IconDeviceGamepad,
   IconCamera,
-  IconHelmet
-} from "@tabler/icons-react";
+  IconDeviceGamepad,
+  IconDeviceTvOld,
+  IconExternalLink,
+  IconHelmet,
+} from '@tabler/icons-react'
+import type { Translate } from '@/i18n/dictionaries'
+import { SOCIAL } from '@/lib/site'
+import { AboutIllustration } from './about-illustration'
+import { Kw, Str } from './code-text'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
-import Image from "next/image";
-import { useLanguage } from "./language-context";
+const rowClass =
+  'flex items-center gap-3 px-4 py-3 text-foreground transition-colors duration-200 hover:bg-primary-darker/10'
 
-export function AboutSection() {
-  const { t } = useLanguage();
-
+function EditorTab({ name }: { name: string }) {
   return (
-    <section className="py-20 px-6 bg-secondary/15">
+    <div
+      aria-hidden="true"
+      className="flex items-center gap-2 border-b border-outline px-4 py-2 font-mono text-xs text-muted-foreground"
+    >
+      <span className="h-2.5 w-2.5 rounded-full bg-primary-darker/60" />
+      <span className="h-2.5 w-2.5 rounded-full bg-primary/40" />
+      <span className="h-2.5 w-2.5 rounded-full bg-accent/30" />
+      <span className="ml-2 text-primary">{name}</span>
+    </div>
+  )
+}
+
+function LineNumber({ n }: { n: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="w-4 shrink-0 text-right font-mono text-xs text-muted-foreground/60"
+    >
+      {n}
+    </span>
+  )
+}
+
+export function AboutSection({ t }: { t: Translate }) {
+  return (
+    <section id="about" className="py-20 px-6 bg-secondary/10">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl mb-4 text-foreground">
-            {t("about.title")} <span className="text-primary">{t("about.title.highlight")}</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">{t("about.subtitle")}</p>
-        </motion.div>
+        <SectionHeading
+          label={
+            <>
+              <Kw>import</Kw> about <Kw>from</Kw> <Str>{"'me'"}</Str>
+            </>
+          }
+          title={t('about.title')}
+          highlight={t('about.title.highlight')}
+          subtitle={t('about.subtitle')}
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Imagen */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <div className="absolute inset-0 from-primary-darker to-primary" />
-            <Image
-              src="about-image.svg"
-              width={1000}
-              height={1000}
-              alt="About me"
-              className="relative w-full object-cover"
-            />
-          </motion.div>
-
-          {/* Contenido */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <div className="space-y-4">
-              <p className="text-lg text-foreground leading-relaxed">
-                {t("about.bio1")}
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {t("about.bio2")}
-              </p>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal x={-50} y={0}>
+            {/* Soft fade on the right, where the desk is cut by the artboard */}
+            <div
+              style={{
+                WebkitMaskImage: 'linear-gradient(to right, black 82%, transparent)',
+                maskImage: 'linear-gradient(to right, black 82%, transparent)',
+              }}
+            >
+              <AboutIllustration className="h-auto w-full" />
             </div>
+          </Reveal>
 
-            {/* Intereses */}
-            <div className="pt-6">
-              <h3 className="text-xl mb-4 text-primary">{t("about.notcoding")}</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconDeviceTvOld className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.movies")}</span>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconHelmet className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.formula1")}</span>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <a href="https://www.instagram.com/kilamperphoto/?hl=es" target="_blank" className="flex items-center gap-3 p-4 justify-between">
-                    <div className="flex items-center gap-3">
-                      <IconCamera className="w-6 h-6 text-primary" />
-                      <span className="text-foreground">{t("about.photography")}</span>
-                    </div>
-                    <i className="fa fa-external-link text-sm"></i>
-                  </a>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconDeviceGamepad className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.videogames")}</span>
-                </motion.div>
+          <Reveal x={50} y={0} className="space-y-6">
+            <div className="overflow-hidden rounded-xl border border-outline bg-card">
+              <EditorTab name="README.md" />
+              <div className="space-y-4 p-6">
+                <h3 className="text-2xl text-foreground">
+                  <span aria-hidden="true" className="mr-2 font-mono text-primary">
+                    #
+                  </span>
+                  {t('hero.greeting')} {t('hero.surname')}
+                </h3>
+                <p className="text-lg leading-relaxed text-foreground">{t('about.bio1')}</p>
+                <blockquote className="border-l-2 border-primary-darker pl-4 text-lg leading-relaxed text-muted-foreground">
+                  {t('about.bio2')}
+                </blockquote>
               </div>
             </div>
-          </motion.div>
+
+            <div className="pt-6">
+              <h3 className="mb-4 text-xl text-primary">{t('about.notcoding')}</h3>
+              <div className="overflow-hidden rounded-xl border border-outline bg-card">
+                <EditorTab name="interests.json" />
+                <ul className="divide-y divide-outline/60">
+                  <li className={rowClass}>
+                    <LineNumber n={1} />
+                    <IconDeviceTvOld className="h-5 w-5 text-primary" />
+                    <span>{t('about.movies')}</span>
+                  </li>
+                  <li className={rowClass}>
+                    <LineNumber n={2} />
+                    <IconHelmet className="h-5 w-5 text-primary" />
+                    <span>{t('about.formula1')}</span>
+                  </li>
+                  <li>
+                    <a
+                      href={SOCIAL.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${rowClass} justify-between`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <LineNumber n={3} />
+                        <IconCamera className="h-5 w-5 text-primary" />
+                        <span>{t('about.photography')}</span>
+                      </span>
+                      <IconExternalLink className="h-4 w-4 text-muted-foreground" />
+                    </a>
+                  </li>
+                  <li className={rowClass}>
+                    <LineNumber n={4} />
+                    <IconDeviceGamepad className="h-5 w-5 text-primary" />
+                    <span>{t('about.videogames')}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
-  );
+  )
 }
