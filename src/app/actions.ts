@@ -15,19 +15,33 @@ export type ContactCode =
   | 'send'
   | 'unexpected'
 
+export interface ContactValues {
+  name: string
+  email: string
+  message: string
+}
+
 export interface ActionResponse {
   success: boolean
   code: ContactCode
+  // Echoed back on failure so the form can keep what the user typed
+  values?: ContactValues
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const fail = (code: ContactCode): ActionResponse => ({ success: false, code })
+const fail = (code: ContactCode, values?: ContactValues): ActionResponse => ({
+  success: false,
+  code,
+  values,
+})
 
 export async function sendContactEmail(
   _prevState: ActionResponse | null,
   formData: FormData
 ): Promise<ActionResponse> {
+  let values: ContactValues | undefined
+
   try {
     // Honeypot: real users never fill the hidden "website" field
     if (formData.get('website')) return fail('send')
@@ -36,14 +50,16 @@ export async function sendContactEmail(
     const email = String(formData.get('email') ?? '').trim().toLowerCase().slice(0, 100)
     const message = String(formData.get('message') ?? '').trim().slice(0, 1000)
 
-    if (!name || !email || !message) return fail('fields')
-    if (!EMAIL_REGEX.test(email)) return fail('email')
-    if (name.length < 2) return fail('nameLength')
-    if (message.length < 10) return fail('messageLength')
+    values = { name, email, message }
+
+    if (!name || !email || !message) return fail('fields', values)
+    if (!EMAIL_REGEX.test(email)) return fail('email', values)
+    if (name.length < 2) return fail('nameLength', values)
+    if (message.length < 10) return fail('messageLength', values)
 
     const requestHeaders = await headers()
     const ip = requestHeaders.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-    if (isRateLimited(ip)) return fail('rateLimit')
+    if (isRateLimited(ip)) return fail('rateLimit', values)
 
     const safeName = escapeHtml(name)
     const safeEmail = escapeHtml(email)
@@ -76,12 +92,12 @@ export async function sendContactEmail(
 
     if (error) {
       console.error('Resend error:', error.name)
-      return fail('send')
+      return fail('send', values)
     }
 
     return { success: true, code: 'success' }
   } catch (error) {
     console.error('Server action error:', error instanceof Error ? error.message : 'unknown')
-    return fail('unexpected')
+    return fail('unexpected', values)
   }
 }

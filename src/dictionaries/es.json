@@ -97,7 +97,7 @@
   "hero.stat.tech": "tecnologías",
   "exp.badge.current": "Actual",
   "exp.role.degree": "Grado en Ingeniería Informática",
-  "exp.period.degree": "2021 - 2025",
+  "exp.period.degree": "Septiembre 2021 - Julio 2025",
   "exp.desc.degree": "Formación en ingeniería del software, bases de datos y sistemas. Trabajo de Fin de Grado: PhobiaXperience.",
   "exp.link.tfg": "Ver TFG",
   "projects.filter.all": "Todos",
@@ -117,5 +117,7 @@
   "contact.links": "También me encuentras en",
   "contact.error.rateLimit": "Has enviado demasiados mensajes. Inténtalo de nuevo más tarde.",
   "meta.title": "Kilian Armas Pérez | Ingeniero Informático y Desarrollador Full Stack",
-  "meta.description": "Portfolio de Kilian Jesús Armas Pérez, ingeniero informático y desarrollador Full Stack en Las Palmas de Gran Canaria. Proyectos, experiencia y contacto."
+  "meta.description": "Portfolio de Kilian Jesús Armas Pérez, ingeniero informático y desarrollador Full Stack en Las Palmas de Gran Canaria. Proyectos, experiencia y contacto.",
+  "footer.log": "gracias por la visita",
+  "console.greeting": "¿Curioseando? Hablemos →"
 }

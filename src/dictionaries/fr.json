@@ -97,7 +97,7 @@
   "hero.stat.tech": "technologies",
   "exp.badge.current": "Actuel",
   "exp.role.degree": "Diplôme en Ingénierie Informatique",
-  "exp.period.degree": "2021 - 2025",
+  "exp.period.degree": "Septembre 2021 - Juillet 2025",
   "exp.desc.degree": "Formation en génie logiciel, bases de données et systèmes. Projet de fin d'études : PhobiaXperience.",
   "exp.link.tfg": "Voir le projet",
   "projects.filter.all": "Tous",
@@ -117,5 +117,7 @@
   "contact.links": "Vous pouvez aussi me trouver sur",
   "contact.error.rateLimit": "Vous avez envoyé trop de messages. Veuillez réessayer plus tard.",
   "meta.title": "Kilian Armas Pérez | Ingénieur Informatique et Développeur Full Stack",
-  "meta.description": "Portfolio de Kilian Jesús Armas Pérez, ingénieur informatique et développeur Full Stack à Las Palmas de Gran Canaria. Projets, expérience et contact."
+  "meta.description": "Portfolio de Kilian Jesús Armas Pérez, ingénieur informatique et développeur Full Stack à Las Palmas de Gran Canaria. Projets, expérience et contact.",
+  "footer.log": "merci de votre visite",
+  "console.greeting": "Vous fouinez ? Parlons-en →"
 }

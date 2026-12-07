@@ -8,7 +8,12 @@
             "end": "",
             "active": true,
             "logo": "/img/grupoari-logo.jpg",
-            "link": ""
+            "link": "",
+            "git": {
+                "type": "commit",
+                "id": "3f9a2c1",
+                "ref": "HEAD -> main"
+            }
         },
         {
             "id": "intern",
@@ -18,17 +23,27 @@
             "end": "2025-01",
             "active": false,
             "logo": "/img/grupoari-logo.jpg",
-            "link": ""
+            "link": "",
+            "git": {
+                "type": "commit",
+                "id": "8b41e7d",
+                "ref": ""
+            }
         },
         {
             "id": "degree",
             "type": "education",
             "company": "Universidad de Las Palmas de Gran Canaria",
-            "start": "2021",
-            "end": "2025",
+            "start": "2021-09",
+            "end": "2025-07",
             "active": false,
             "logo": "/img/logo-ulpgc.webp",
-            "link": "https://github.com/Kilamper/PhobiaXperience"
+            "link": "https://github.com/Kilamper/PhobiaXperience",
+            "git": {
+                "type": "tag",
+                "id": "v2025",
+                "ref": "graduated"
+            }
         }
     ]
 }

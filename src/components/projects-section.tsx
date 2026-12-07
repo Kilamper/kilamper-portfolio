@@ -6,6 +6,7 @@ import { m } from 'framer-motion'
 import { IconBrandGithub, IconDownload, IconExternalLink } from '@tabler/icons-react'
 import projectsData from '../../data/projects.json'
 import { useLanguage } from './language-context'
+import { Kw } from './code-text'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
@@ -165,7 +166,11 @@ export function ProjectsSection() {
     <section id="projects" className="py-20 px-6 bg-secondary/10">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          label="/projects"
+          label={
+            <>
+              <Kw>ls</Kw> ./projects
+            </>
+          }
           title={t('projects.title')}
           highlight={t('projects.title.highlight')}
           subtitle={t('projects.subtitle')}
@@ -178,6 +183,7 @@ export function ProjectsSection() {
                 key={value}
                 type="button"
                 aria-pressed={filter === value}
+                aria-label={filterLabel(value)}
                 onClick={() => setFilter(value)}
                 className={`cursor-pointer rounded-full border px-4 py-1.5 font-mono text-xs transition-colors duration-200 ${
                   filter === value
@@ -185,7 +191,7 @@ export function ProjectsSection() {
                     : 'border-outline text-muted-foreground hover:border-primary hover:text-primary'
                 }`}
               >
-                {filterLabel(value)}
+                {value}/
               </button>
             ))}
           </div>

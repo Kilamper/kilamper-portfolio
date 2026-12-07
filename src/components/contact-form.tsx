@@ -17,6 +17,17 @@ const MESSAGE_KEYS: Record<ContactCode, string> = {
   unexpected: 'contact.error.unexpected',
 }
 
+const HTTP_STATUS: Record<ContactCode, string> = {
+  success: '200 OK',
+  fields: '400 Bad Request',
+  email: '400 Bad Request',
+  nameLength: '400 Bad Request',
+  messageLength: '400 Bad Request',
+  rateLimit: '429 Too Many Requests',
+  send: '500 Internal Server Error',
+  unexpected: '500 Internal Server Error',
+}
+
 const fieldClass =
   'w-full rounded-lg border border-outline bg-background/50 px-4 py-3 text-foreground transition-colors duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary'
 
@@ -74,6 +85,7 @@ export function ContactForm() {
           minLength={2}
           maxLength={100}
           autoComplete="name"
+          defaultValue={state?.values?.name}
           className={fieldClass}
           placeholder={t('contact.placeholder.name')}
         />
@@ -90,6 +102,7 @@ export function ContactForm() {
           required
           maxLength={100}
           autoComplete="email"
+          defaultValue={state?.values?.email}
           className={fieldClass}
           placeholder={t('contact.placeholder.email')}
         />
@@ -106,6 +119,7 @@ export function ContactForm() {
           minLength={10}
           maxLength={1000}
           rows={5}
+          defaultValue={state?.values?.message}
           className={`${fieldClass} resize-none`}
           placeholder={t('contact.placeholder.message')}
         />
@@ -120,6 +134,9 @@ export function ContactForm() {
               : 'border-red-500/30 bg-red-500/10 text-red-500'
           }`}
         >
+          <span aria-hidden="true" className="mb-1 block font-mono text-xs opacity-80">
+            {HTTP_STATUS[state.code]}
+          </span>
           {t(MESSAGE_KEYS[state.code])}
         </p>
       )}

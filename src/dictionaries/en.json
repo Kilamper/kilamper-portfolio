@@ -97,7 +97,7 @@
   "hero.stat.tech": "technologies",
   "exp.badge.current": "Current",
   "exp.role.degree": "Bachelor's Degree in Computer Engineering",
-  "exp.period.degree": "2021 - 2025",
+  "exp.period.degree": "September 2021 - July 2025",
   "exp.desc.degree": "Training in software engineering, databases and systems. Final Degree Project: PhobiaXperience.",
   "exp.link.tfg": "View thesis",
   "projects.filter.all": "All",
@@ -117,5 +117,7 @@
   "contact.links": "You can also find me on",
   "contact.error.rateLimit": "You have sent too many messages. Please try again later.",
   "meta.title": "Kilian Armas Pérez | Computer Engineer & Full Stack Developer",
-  "meta.description": "Portfolio of Kilian Jesús Armas Pérez, computer engineer and Full Stack developer based in Las Palmas de Gran Canaria. Projects, experience and contact."
+  "meta.description": "Portfolio of Kilian Jesús Armas Pérez, computer engineer and Full Stack developer based in Las Palmas de Gran Canaria. Projects, experience and contact.",
+  "footer.log": "thanks for visiting",
+  "console.greeting": "Poking around? Let's talk →"
 }

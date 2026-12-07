@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { IconExternalLink, IconSchool } from '@tabler/icons-react'
 import experienceData from '../../data/experience.json'
 import type { Translate } from '@/i18n/dictionaries'
+import { Kw, Str } from './code-text'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
@@ -12,12 +13,13 @@ interface Experience {
   active: boolean
   logo: string
   link: string
+  git: { type: string; id: string; ref: string }
 }
 
 const experiences: Experience[] = experienceData.experience
 
 function TimelineItem({ experience, index, t }: { experience: Experience; index: number; t: Translate }) {
-  const { id, active, company, logo, link } = experience
+  const { id, active, company, logo, link, git } = experience
 
   return (
     <Reveal x={-40} y={0} delay={index * 0.08} className="relative pl-10 pb-10 last:pb-0">
@@ -54,6 +56,15 @@ function TimelineItem({ experience, index, t }: { experience: Experience; index:
           </div>
 
           <div className="flex-1 min-w-0">
+            <p aria-hidden="true" className="mb-2 font-mono text-xs text-muted-foreground">
+              <span className="text-primary">{git.type}</span> {git.id}
+              {git.ref && (
+                <>
+                  {' '}
+                  (<span className="text-accent">{git.ref}</span>)
+                </>
+              )}
+            </p>
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
               <h3 className="text-xl text-foreground">{t(`exp.role.${id}`)}</h3>
               <span className="font-mono text-xs text-primary whitespace-nowrap pt-1.5">
@@ -98,7 +109,11 @@ export function ExperienceTimeline({ t }: { t: Translate }) {
     <section id="experience" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          label="/experience"
+          label={
+            <>
+              <Kw>git</Kw> log <Str>--experience</Str>
+            </>
+          }
           title={t('exp.title')}
           highlight={t('exp.title.highlight')}
           subtitle={t('exp.subtitle')}

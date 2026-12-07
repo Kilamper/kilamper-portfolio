@@ -1,14 +1,14 @@
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-react'
+import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react'
 import type { Translate } from '@/i18n/dictionaries'
 import { SOCIAL } from '@/lib/site'
 import { ContactForm } from './contact-form'
+import { Kw, Punct } from './code-text'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
 const links = [
   { href: SOCIAL.linkedin, label: 'LinkedIn', Icon: IconBrandLinkedin },
   { href: SOCIAL.github, label: 'GitHub', Icon: IconBrandGithub },
-  { href: SOCIAL.instagram, label: 'Instagram', Icon: IconBrandInstagram },
 ] as const
 
 export function ContactSection({ t }: { t: Translate }) {
@@ -16,7 +16,13 @@ export function ContactSection({ t }: { t: Translate }) {
     <section id="contact" className="py-20 px-6">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          label="/contact"
+          label={
+            <>
+              contact<Punct>.</Punct>
+              <Kw>send</Kw>
+              <Punct>()</Punct>
+            </>
+          }
           title={t('contact.title')}
           highlight=""
           subtitle={t('contact.subtitle')}

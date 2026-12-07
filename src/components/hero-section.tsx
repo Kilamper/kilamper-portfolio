@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { m } from 'framer-motion'
 import { IconBrandGithub, IconBrandLinkedin, IconArrowRight, IconMail } from '@tabler/icons-react'
 import { SOCIAL } from '@/lib/site'
+import { Kw, Punct, Str } from './code-text'
 import { LocalClock } from './local-clock'
 import { useLanguage } from './language-context'
 
@@ -44,6 +45,9 @@ export const HeroSection = ({ stats }: { stats: HeroStats }) => {
             <span className="text-foreground">{t('hero.greeting')}</span>
             <br />
             <span className="text-primary">{t('hero.surname')}</span>
+            <span aria-hidden="true" className="cursor-blink text-primary">
+              _
+            </span>
           </h1>
 
           <p className="text-lg lg:text-xl text-muted-foreground max-w-xl">{t('hero.role')}</p>
@@ -91,6 +95,7 @@ export const HeroSection = ({ stats }: { stats: HeroStats }) => {
               </li>
             ))}
           </ul>
+
         </div>
 
         <div className="flex justify-center lg:justify-end">
@@ -164,6 +169,48 @@ export const HeroSection = ({ stats }: { stats: HeroStats }) => {
               </div>
             </m.div>
 
+            <m.div
+              initial={{ rotate: 0, x: 0, y: 0, scale: 0.95, opacity: 0 }}
+              animate={{ rotate: 8, x: -24, y: 28, scale: 1, opacity: 1 }}
+              whileHover={{ rotate: 0, x: -30, y: 36 }}
+              transition={{ type: 'spring', stiffness: 100, damping: 15, delay: 0.3 }}
+              className="absolute -bottom-8 -left-6 hidden sm:block lg:-left-12"
+              style={{ zIndex: 4 }}
+            >
+              <pre
+                aria-hidden="true"
+                className="rounded-xl border border-outline bg-card/95 px-4 py-3 shadow-xl backdrop-blur font-mono text-xs leading-relaxed text-foreground/70"
+              >
+                <code>
+                  <span className="block">
+                    <Kw>const</Kw> kilian <Punct>=</Punct> <Punct>{'{'}</Punct>
+                  </span>
+                  <span className="block pl-4">
+                    role<Punct>:</Punct> <Str>{"'Full Stack'"}</Str>
+                    <Punct>,</Punct>
+                  </span>
+                  <span className="block pl-4">
+                    at<Punct>:</Punct> <Str>{"'Grupo ARI'"}</Str>
+                    <Punct>,</Punct>
+                  </span>
+                  <span className="block pl-4">
+                    skills<Punct>:</Punct> <Punct>[</Punct>
+                    <Str>{"'/laravel'"}</Str>
+                    <Punct>,</Punct> <Str>{"'/next.js'"}</Str>
+                    <Punct>,</Punct> <Str>{"'/unity'"}</Str>
+                    <Punct>]</Punct>
+                    <Punct>,</Punct>
+                  </span>
+                  <span className="block pl-4">
+                    coffee<Punct>:</Punct> <Kw>Infinity</Kw>
+                    <Punct>,</Punct>
+                  </span>
+                  <span className="block">
+                    <Punct>{'}'}</Punct>
+                  </span>
+                </code>
+              </pre>
+            </m.div>
             <m.div
               initial={{ rotate: 0, x: 0, y: 0, scale: 0.96 }}
               animate={{ rotate: -2, x: -2, y: 2, scale: 1 }}

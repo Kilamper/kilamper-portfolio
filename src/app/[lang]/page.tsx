@@ -3,6 +3,7 @@ import projectsData from '../../../data/projects.json'
 import experienceData from '../../../data/experience.json'
 import { AboutSection } from '@/components/about-section'
 import { BackgroundPattern } from '@/components/background-pattern'
+import { ConsoleGreeting } from '@/components/console-greeting'
 import { ContactSection } from '@/components/contact-section'
 import { ExperienceTimeline } from '@/components/experience-timeline'
 import { Footer } from '@/components/footer'
@@ -68,11 +69,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground relative">
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
+      <ConsoleGreeting />
       <BackgroundPattern />
       <Header />
 

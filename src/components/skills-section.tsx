@@ -1,7 +1,7 @@
 import {
+  IconBolt,
   IconBulb,
   IconClock,
-  IconBolt,
   IconCode,
   IconCube,
   IconCurrentLocation,
@@ -14,16 +14,17 @@ import {
 } from '@tabler/icons-react'
 import type { Translate } from '@/i18n/dictionaries'
 import type { LanguageStat } from '@/lib/github'
+import { Kw, Str } from './code-text'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
 
 const techGroups = [
-  { key: 'skills.frontend', Icon: IconCode },
-  { key: 'skills.backend', Icon: IconDatabase },
-  { key: 'skills.mobile', Icon: IconDeviceMobile },
-  { key: 'skills.ai', Icon: IconSparkles },
-  { key: 'skills.threed', Icon: IconCube },
-  { key: 'skills.design', Icon: IconPalette },
+  { key: 'skills.frontend', command: '/frontend', Icon: IconCode },
+  { key: 'skills.backend', command: '/backend', Icon: IconDatabase },
+  { key: 'skills.mobile', command: '/mobile', Icon: IconDeviceMobile },
+  { key: 'skills.ai', command: '/ai', Icon: IconSparkles },
+  { key: 'skills.threed', command: '/3d', Icon: IconCube },
+  { key: 'skills.design', command: '/design', Icon: IconPalette },
 ] as const
 
 const softSkills = [
@@ -48,6 +49,9 @@ function LanguagesPanel({ languages, t }: { languages: LanguageStat[]; t: Transl
 
   return (
     <Reveal className="rounded-2xl border border-outline bg-card p-6 sm:p-8">
+      <p aria-hidden="true" className="mb-3 font-mono text-xs text-muted-foreground">
+        <span className="text-fuchsia-500">!</span> <Kw>npx</Kw> skills add <Str>github-languages</Str>
+      </p>
       <h3 className="text-2xl text-foreground">{t('stack.languages.title')}</h3>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">{t('stack.languages.desc')}</p>
 
@@ -91,7 +95,11 @@ export function SkillsSection({ t, languages }: { t: Translate; languages: Langu
     <section id="skills" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          label="/skills"
+          label={
+            <>
+              <Kw>/skills</Kw>
+            </>
+          }
           title={t('skills.title')}
           highlight={t('skills.title.highlight')}
           subtitle={t('skills.subtitle')}
@@ -105,9 +113,12 @@ export function SkillsSection({ t, languages }: { t: Translate; languages: Langu
 
         <h3 className="mb-6 text-2xl text-primary">{t('skills.hard')}</h3>
         <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {techGroups.map(({ key, Icon }, index) => (
+          {techGroups.map(({ key, command, Icon }, index) => (
             <Reveal key={key} delay={index * 0.05}>
               <div className="group h-full rounded-xl border border-outline bg-card p-6 transition-colors duration-300 hover:border-primary-darker">
+                <p aria-hidden="true" className="mb-3 font-mono text-xs text-primary/80">
+                  {command}
+                </p>
                 <div className="mb-4 flex items-center gap-3">
                   <span className="rounded-lg bg-primary-darker/10 p-2.5 text-primary transition-colors duration-300 group-hover:bg-primary-darker group-hover:text-white">
                     <Icon className="h-5 w-5" />

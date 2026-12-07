@@ -97,7 +97,7 @@
   "hero.stat.tech": "技術",
   "exp.badge.current": "現在",
   "exp.role.degree": "コンピュータ工学学位",
-  "exp.period.degree": "2021 - 2025",
+  "exp.period.degree": "2021年9月 - 2025年7月",
   "exp.desc.degree": "ソフトウェア工学、データベース、システムを学習。卒業制作：PhobiaXperience。",
   "exp.link.tfg": "卒業制作を見る",
   "projects.filter.all": "すべて",
@@ -117,5 +117,7 @@
   "contact.links": "こちらでも見つかります",
   "contact.error.rateLimit": "送信回数が多すぎます。しばらくしてからもう一度お試しください。",
   "meta.title": "Kilian Armas Pérez | コンピュータ工学エンジニア & フルスタック開発者",
-  "meta.description": "ラスパルマス・デ・グラン・カナリア在住のコンピュータ工学エンジニア、フルスタック開発者 Kilian Jesús Armas Pérez のポートフォリオ。プロジェクト、経験、連絡先。"
+  "meta.description": "ラスパルマス・デ・グラン・カナリア在住のコンピュータ工学エンジニア、フルスタック開発者 Kilian Jesús Armas Pérez のポートフォリオ。プロジェクト、経験、連絡先。",
+  "footer.log": "ご訪問ありがとうございます",
+  "console.greeting": "コードを覗いていますか？お話ししましょう →"
 }
