@@ -9,6 +9,7 @@
   --primary-darker: #6d28d9;
   --primary-light: #ddd6fe;
   --secondary: #94a3b8;
+  --muted-foreground: #94a3b8;
   --accent: #c084fc;
   --card-background: #0b0f19;
   --outline: #1e293b;
@@ -23,6 +24,7 @@ html.light {
   --primary-darker: #5b21b6;
   --primary-light: #ede9fe;
   --secondary: #64748b;
+  --muted-foreground: #64748b;
   --accent: #a855f7;
   --card-background: #ffffff;
   --outline: #e2e8f0;
@@ -36,23 +38,70 @@ html.light {
   --color-primary-darker: var(--primary-darker);
   --color-primary-light: var(--primary-light);
   --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-card: var(--card-background);
   --color-outline: var(--outline);
-  --font-sans: var(--font-geist-sans);
+  --color-border: var(--outline);
+  --font-sans: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
   --font-outfit: var(--font-outfit);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-outfit), Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Smooth transitions for theme switch */
-body, header, section, footer, div.bg-card, button, input, textarea, span, p, h1, h2, h3, h4, h5, h6, a {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+h1, h2, h3 {
+  font-weight: 600;
+  text-wrap: balance;
 }
 
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Colour transition only while the theme switch is running */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
+    fill 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Ambient background: transform + opacity only, so it stays on the compositor */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); opacity: var(--float-min, 0.03); }
+  50% { transform: translateY(-22px); opacity: var(--float-max, 0.07); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55); }
+  70% { box-shadow: 0 0 0 8px rgb(52 211 153 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
+}
+
+.float-slow {
+  animation: float-y 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.status-dot {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-slow,
+  .status-dot { animation: none; }
+}

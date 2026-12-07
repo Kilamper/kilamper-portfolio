@@ -1,114 +1,82 @@
-"use client";
-
-import { motion } from "framer-motion";
-
+import Image from 'next/image'
 import {
-  IconDeviceTvOld,
-  IconDeviceGamepad,
   IconCamera,
-  IconHelmet
-} from "@tabler/icons-react";
+  IconDeviceGamepad,
+  IconDeviceTvOld,
+  IconExternalLink,
+  IconHelmet,
+} from '@tabler/icons-react'
+import type { Translate } from '@/i18n/dictionaries'
+import { SOCIAL } from '@/lib/site'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
-import Image from "next/image";
-import { useLanguage } from "./language-context";
+const interestClass =
+  'flex items-center gap-3 rounded-lg border border-outline bg-card p-4 transition-all duration-300 hover:scale-[1.03] hover:border-primary-darker'
 
-export function AboutSection() {
-  const { t } = useLanguage();
-
+export function AboutSection({ t }: { t: Translate }) {
   return (
-    <section className="py-20 px-6 bg-secondary/15">
+    <section id="about" className="py-20 px-6 bg-secondary/10">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl mb-4 text-foreground">
-            {t("about.title")} <span className="text-primary">{t("about.title.highlight")}</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">{t("about.subtitle")}</p>
-        </motion.div>
+        <SectionHeading
+          label="/about"
+          title={t('about.title')}
+          highlight={t('about.title.highlight')}
+          subtitle={t('about.subtitle')}
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Imagen */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <div className="absolute inset-0 from-primary-darker to-primary" />
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal x={-50} y={0}>
             <Image
-              src="about-image.svg"
+              src="/about-image.svg"
               width={1000}
               height={1000}
-              alt="About me"
-              className="relative w-full object-cover"
+              alt=""
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="w-full object-cover"
             />
-          </motion.div>
+          </Reveal>
 
-          {/* Contenido */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
+          <Reveal x={50} y={0} className="space-y-6">
             <div className="space-y-4">
-              <p className="text-lg text-foreground leading-relaxed">
-                {t("about.bio1")}
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {t("about.bio2")}
-              </p>
+              <p className="text-lg leading-relaxed text-foreground">{t('about.bio1')}</p>
+              <p className="text-lg leading-relaxed text-muted-foreground">{t('about.bio2')}</p>
             </div>
 
-            {/* Intereses */}
             <div className="pt-6">
-              <h3 className="text-xl mb-4 text-primary">{t("about.notcoding")}</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconDeviceTvOld className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.movies")}</span>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconHelmet className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.formula1")}</span>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <a href="https://www.instagram.com/kilamperphoto/?hl=es" target="_blank" className="flex items-center gap-3 p-4 justify-between">
-                    <div className="flex items-center gap-3">
-                      <IconCamera className="w-6 h-6 text-primary" />
-                      <span className="text-foreground">{t("about.photography")}</span>
-                    </div>
-                    <i className="fa fa-external-link text-sm"></i>
+              <h3 className="mb-4 text-xl text-primary">{t('about.notcoding')}</h3>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <li className={interestClass}>
+                  <IconDeviceTvOld className="h-6 w-6 text-primary" />
+                  <span className="text-foreground">{t('about.movies')}</span>
+                </li>
+                <li className={interestClass}>
+                  <IconHelmet className="h-6 w-6 text-primary" />
+                  <span className="text-foreground">{t('about.formula1')}</span>
+                </li>
+                <li>
+                  <a
+                    href={SOCIAL.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${interestClass} justify-between`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <IconCamera className="h-6 w-6 text-primary" />
+                      <span className="text-foreground">{t('about.photography')}</span>
+                    </span>
+                    <IconExternalLink className="h-4 w-4 text-muted-foreground" />
                   </a>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border border-outline hover:border-primary-darker rounded-lg"
-                >
-                  <IconDeviceGamepad className="w-6 h-6 text-primary" />
-                  <span className="text-foreground">{t("about.videogames")}</span>
-                </motion.div>
-              </div>
+                </li>
+                <li className={interestClass}>
+                  <IconDeviceGamepad className="h-6 w-6 text-primary" />
+                  <span className="text-foreground">{t('about.videogames')}</span>
+                </li>
+              </ul>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>
-  );
+  )
 }

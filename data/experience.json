@@ -1,18 +1,34 @@
 {
     "experience": [
         {
-            "role": "Desarrollador Full Stack",
+            "id": "fullstack",
+            "type": "work",
             "company": "Grupo ARI",
-            "period": "Septiembre 2025 - Presente",
-            "description": "Desarrollo en Laravel de una plataforma de recursos empresariales (ERP).",
-            "logo": "https://i.postimg.cc/x8mwyPjR/grupoari-logo.jpg"
+            "start": "2025-09",
+            "end": "",
+            "active": true,
+            "logo": "/img/grupoari-logo.jpg",
+            "link": ""
         },
         {
-            "role": "Becario en Desarrollo Web",
+            "id": "intern",
+            "type": "work",
             "company": "Grupo ARI",
-            "period": "Octubre 2024 - Enero 2025",
-            "description": "Prácticas en desarrollo web utilizando Laravel para mantener y mejorar aplicaciones internas.",
-            "logo": "https://i.postimg.cc/x8mwyPjR/grupoari-logo.jpg"
+            "start": "2024-10",
+            "end": "2025-01",
+            "active": false,
+            "logo": "/img/grupoari-logo.jpg",
+            "link": ""
+        },
+        {
+            "id": "degree",
+            "type": "education",
+            "company": "Universidad de Las Palmas de Gran Canaria",
+            "start": "2021",
+            "end": "2025",
+            "active": false,
+            "logo": "/img/logo-ulpgc.webp",
+            "link": "https://github.com/Kilamper/PhobiaXperience"
         }
     ]
 }

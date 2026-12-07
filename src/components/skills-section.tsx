@@ -1,183 +1,150 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
 import {
+  IconBulb,
+  IconClock,
+  IconBolt,
   IconCode,
+  IconCube,
+  IconCurrentLocation,
   IconDatabase,
   IconDeviceMobile,
-  IconPalette,
-  IconUsers,
-  IconBulb,
-  IconCurrentLocation,
   IconMessage,
-  IconClock,
-  IconBolt
-} from "@tabler/icons-react";
-import { useLanguage } from "./language-context";
+  IconPalette,
+  IconSparkles,
+  IconUsers,
+} from '@tabler/icons-react'
+import type { Translate } from '@/i18n/dictionaries'
+import type { LanguageStat } from '@/lib/github'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
-interface Skill {
-  name: string;
-  icon: React.ReactNode;
-  description: string;
-}
+const techGroups = [
+  { key: 'skills.frontend', Icon: IconCode },
+  { key: 'skills.backend', Icon: IconDatabase },
+  { key: 'skills.mobile', Icon: IconDeviceMobile },
+  { key: 'skills.ai', Icon: IconSparkles },
+  { key: 'skills.threed', Icon: IconCube },
+  { key: 'skills.design', Icon: IconPalette },
+] as const
 
-const hardSkills: Skill[] = [
-  {
-    name: "Desarrollo Frontend",
-    icon: <IconCode className="w-6 h-6" />,
-    description: "Astro, Angular, React, Next.js"
-  },
-  {
-    name: "Desarrollo Backend",
-    icon: <IconDatabase className="w-6 h-6" />,
-    description: "Node.js, Laravel, MySQL, PostgreSQL"
-  },
-  {
-    name: "Desarrollo Móvil",
-    icon: <IconDeviceMobile className="w-6 h-6" />,
-    description: "Android Studio, Kotlin, Android"
-  },
-  {
-    name: "UI/UX Design",
-    icon: <IconPalette className="w-6 h-6" />,
-    description: "Figma, Diseño responsive"
-  }
-];
+const softSkills = [
+  { key: 'skills.teamwork', Icon: IconUsers },
+  { key: 'skills.creative', Icon: IconBulb },
+  { key: 'skills.goals', Icon: IconCurrentLocation },
+  { key: 'skills.communication', Icon: IconMessage },
+  { key: 'skills.time', Icon: IconClock },
+  { key: 'skills.adaptability', Icon: IconBolt },
+] as const
 
-const softSkills: Skill[] = [
-  {
-    name: "Trabajo en Equipo",
-    icon: <IconUsers className="w-6 h-6" />,
-    description: "Desempeño eficaz en entornos colaborativos"
-  },
-  {
-    name: "Pensamiento Creativo",
-    icon: <IconBulb className="w-6 h-6" />,
-    description: "Soluciones innovadoras a problemas"
-  },
-  {
-    name: "Orientación a Objetivos",
-    icon: <IconCurrentLocation className="w-6 h-6" />,
-    description: "Enfoque en resultados medibles"
-  },
-  {
-    name: "Comunicación",
-    icon: <IconMessage className="w-6 h-6" />,
-    description: "Expresión clara de ideas técnicas"
-  },
-  {
-    name: "Gestión del Tiempo",
-    icon: <IconClock className="w-6 h-6" />,
-    description: "Priorización y cumplimiento de plazos"
-  },
-  {
-    name: "Adaptabilidad",
-    icon: <IconBolt className="w-6 h-6" />,
-    description: "Rápida adopción de nuevas tecnologías"
-  }
-];
+const LANGUAGE_COLORS = ['#a78bfa', '#6d28d9', '#c084fc', '#8b5cf6', '#ddd6fe', '#5b21b6']
+const OTHER_COLOR = '#475569'
 
-function SkillCard({ skill, index, delay }: { skill: Skill; index: number; delay: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const { t } = useLanguage();
+function LanguagesPanel({ languages, t }: { languages: LanguageStat[]; t: Translate }) {
+  const covered = languages.reduce((sum, language) => sum + language.percent, 0)
+  const others = Math.max(0, 100 - covered)
 
-  // Helper to map skill translations
-  const getSkillKeys = (name: string) => {
-    switch (name) {
-      case "Desarrollo Frontend": return { name: "skills.frontend", desc: "skills.frontend.desc" };
-      case "Desarrollo Backend": return { name: "skills.backend", desc: "skills.backend.desc" };
-      case "Desarrollo Móvil": return { name: "skills.mobile", desc: "skills.mobile.desc" };
-      case "UI/UX Design": return { name: "skills.design", desc: "skills.design.desc" };
-      case "Trabajo en Equipo": return { name: "skills.teamwork", desc: "skills.teamwork.desc" };
-      case "Pensamiento Creativo": return { name: "skills.creative", desc: "skills.creative.desc" };
-      case "Orientación a Objetivos": return { name: "skills.goals", desc: "skills.goals.desc" };
-      case "Comunicación": return { name: "skills.communication", desc: "skills.communication.desc" };
-      case "Gestión del Tiempo": return { name: "skills.time", desc: "skills.time.desc" };
-      case "Adaptabilidad": return { name: "skills.adaptability", desc: "skills.adaptability.desc" };
-      default: return null;
-    }
-  };
-
-  const keys = getSkillKeys(skill.name);
-  const translatedName = keys ? t(keys.name) : skill.name;
-  const translatedDesc = keys ? t(keys.desc) : skill.description;
+  const description = languages
+    .map((language) => `${language.name} ${language.percent.toFixed(0)}%`)
+    .join(', ')
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.4, delay: delay + index * 0.05 }}
-      className="group bg-card border border-border rounded-xl p-6 border-outline hover:border-primary-darker hover:shadow-lg hover:shadow-primary-darker/20 transition-all duration-300"
-    >
-      <div className="flex items-start gap-4">
-        <div className="p-3 rounded-lg bg-primary-darker/10 text-primary group-hover:bg-primary-darker group-hover:text-white transition-all duration-300">
-          {skill.icon}
-        </div>
-        <div className="flex-1">
-          <h3 className="text-lg mb-2 text-foreground">{translatedName}</h3>
-          <p className="text-sm text-gray-400">{translatedDesc}</p>
-        </div>
+    <Reveal className="rounded-2xl border border-outline bg-card p-6 sm:p-8">
+      <h3 className="text-2xl text-foreground">{t('stack.languages.title')}</h3>
+      <p className="mt-1 mb-6 text-sm text-muted-foreground">{t('stack.languages.desc')}</p>
+
+      <div role="img" aria-label={description} className="mb-6 flex h-3.5 gap-[3px] overflow-hidden rounded-full">
+        {languages.map((language, index) => (
+          <span
+            key={language.name}
+            className="block h-full"
+            style={{
+              width: `${language.percent}%`,
+              backgroundColor: LANGUAGE_COLORS[index % LANGUAGE_COLORS.length],
+            }}
+          />
+        ))}
+        {others > 0.5 && (
+          <span className="block h-full" style={{ width: `${others}%`, backgroundColor: OTHER_COLOR }} />
+        )}
       </div>
-    </motion.div>
-  );
+
+      <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        {languages.map((language, index) => (
+          <li key={language.name} className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-3 w-3 shrink-0 rounded-[3px]"
+              style={{ backgroundColor: LANGUAGE_COLORS[index % LANGUAGE_COLORS.length] }}
+            />
+            <span className="text-foreground">{language.name}</span>
+            <span className="ml-auto font-mono text-xs text-muted-foreground">
+              {language.percent.toFixed(0)}% · {language.repos} {t('stack.languages.repos')}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  )
 }
 
-export function SkillsSection() {
-  const { t } = useLanguage();
+export function SkillsSection({ t, languages }: { t: Translate; languages: LanguageStat[] | null }) {
   return (
-    <section className="py-20 px-6">
+    <section id="skills" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl mb-4 text-foreground">
-            {t("skills.title")} <span className="text-primary">{t("skills.title.highlight")}</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">{t("skills.subtitle")}</p>
-        </motion.div>
+        <SectionHeading
+          label="/skills"
+          title={t('skills.title')}
+          highlight={t('skills.title.highlight')}
+          subtitle={t('skills.subtitle')}
+        />
 
-        {/* Hard Skills */}
-        <div className="mb-16">
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-2xl lg:text-3xl mb-8 text-primary"
-          >
-            {t("skills.hard")}
-          </motion.h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {hardSkills.map((skill, index) => (
-              <SkillCard key={index} skill={skill} index={index} delay={0} />
-            ))}
+        {languages && languages.length > 0 && (
+          <div className="mb-12">
+            <LanguagesPanel languages={languages} t={t} />
           </div>
+        )}
+
+        <h3 className="mb-6 text-2xl text-primary">{t('skills.hard')}</h3>
+        <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {techGroups.map(({ key, Icon }, index) => (
+            <Reveal key={key} delay={index * 0.05}>
+              <div className="group h-full rounded-xl border border-outline bg-card p-6 transition-colors duration-300 hover:border-primary-darker">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="rounded-lg bg-primary-darker/10 p-2.5 text-primary transition-colors duration-300 group-hover:bg-primary-darker group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h4 className="text-lg text-foreground">{t(key)}</h4>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {t(`${key}.desc`)
+                    .split(', ')
+                    .map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full bg-primary-darker/10 px-3 py-1 font-mono text-xs text-primary"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
-        {/* Soft Skills */}
-        <div>
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-2xl lg:text-3xl mb-8 text-primary"
-          >
-            {t("skills.soft")}
-          </motion.h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {softSkills.map((skill, index) => (
-              <SkillCard key={index} skill={skill} index={index} delay={0.2} />
-            ))}
-          </div>
-        </div>
+        <h3 className="mb-6 text-2xl text-primary">{t('skills.soft')}</h3>
+        <ul className="flex flex-wrap gap-3">
+          {softSkills.map(({ key, Icon }) => (
+            <li
+              key={key}
+              title={t(`${key}.desc`)}
+              className="flex items-center gap-2 rounded-full border border-outline bg-card px-4 py-2 text-sm text-foreground"
+            >
+              <Icon className="h-4 w-4 text-primary" />
+              {t(key)}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
-  );
+  )
 }
