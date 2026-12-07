@@ -74,3 +74,21 @@ export async function getLanguageStats(): Promise<LanguageStat[] | null> {
     return null
   }
 }
+
+export interface GithubProfile {
+  login: string
+  publicRepos: number
+}
+
+// Same cached API as the language stats; null hides the live JSON in the UI
+export async function getGithubProfile(): Promise<GithubProfile | null> {
+  try {
+    const user = await fetchJson<{ login: string; public_repos: number }>(
+      `https://api.github.com/users/${GITHUB_USER}`
+    )
+    return { login: user.login, publicRepos: user.public_repos }
+  } catch (error) {
+    console.error('GitHub profile unavailable:', error)
+    return null
+  }
+}

@@ -5,15 +5,17 @@ import { Resend } from 'resend'
 import { escapeHtml } from '@/lib/escape-html'
 import { isRateLimited } from '@/lib/rate-limit'
 
-export type ContactCode =
-  | 'success'
-  | 'fields'
-  | 'email'
-  | 'nameLength'
-  | 'messageLength'
-  | 'rateLimit'
-  | 'send'
-  | 'unexpected'
+export type ContactCode = 'success' | 'validation' | 'rateLimit' | 'send' | 'unexpected'
+
+export type ContactField = 'name' | 'email' | 'message'
+
+// Keys map to the translated messages in the dictionaries
+export type ContactIssueKey = 'fields' | 'email' | 'nameLength' | 'messageLength'
+
+export interface ContactIssue {
+  field: ContactField
+  key: ContactIssueKey
+}
 
 export interface ContactValues {
   name: string
@@ -26,15 +28,37 @@ export interface ActionResponse {
   code: ContactCode
   // Echoed back on failure so the form can keep what the user typed
   values?: ContactValues
+  // Every invalid field at once, only present for code "validation"
+  errors?: ContactIssue[]
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const fail = (code: ContactCode, values?: ContactValues): ActionResponse => ({
+const fail = (
+  code: ContactCode,
+  values?: ContactValues,
+  errors?: ContactIssue[]
+): ActionResponse => ({
   success: false,
   code,
   values,
+  errors,
 })
+
+function validate({ name, email, message }: ContactValues): ContactIssue[] {
+  const issues: ContactIssue[] = []
+
+  if (!name) issues.push({ field: 'name', key: 'fields' })
+  else if (name.length < 2) issues.push({ field: 'name', key: 'nameLength' })
+
+  if (!email) issues.push({ field: 'email', key: 'fields' })
+  else if (!EMAIL_REGEX.test(email)) issues.push({ field: 'email', key: 'email' })
+
+  if (!message) issues.push({ field: 'message', key: 'fields' })
+  else if (message.length < 10) issues.push({ field: 'message', key: 'messageLength' })
+
+  return issues
+}
 
 export async function sendContactEmail(
   _prevState: ActionResponse | null,
@@ -52,10 +76,8 @@ export async function sendContactEmail(
 
     values = { name, email, message }
 
-    if (!name || !email || !message) return fail('fields', values)
-    if (!EMAIL_REGEX.test(email)) return fail('email', values)
-    if (name.length < 2) return fail('nameLength', values)
-    if (message.length < 10) return fail('messageLength', values)
+    const issues = validate(values)
+    if (issues.length > 0) return fail('validation', values, issues)
 
     const requestHeaders = await headers()
     const ip = requestHeaders.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'

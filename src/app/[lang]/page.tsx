@@ -13,7 +13,7 @@ import { ProjectsSection } from '@/components/projects-section'
 import { SkillsSection } from '@/components/skills-section'
 import { isLocale } from '@/i18n/config'
 import { createT, getDictionary } from '@/i18n/dictionaries'
-import { getLanguageStats } from '@/lib/github'
+import { getGithubProfile, getLanguageStats } from '@/lib/github'
 import { SITE_URL, SOCIAL } from '@/lib/site'
 
 // Regenerate daily so GitHub stats and the years of experience stay current
@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   if (!isLocale(lang)) notFound()
 
   const t = createT(await getDictionary(lang))
-  const languages = await getLanguageStats()
+  const [languages, profile] = await Promise.all([getLanguageStats(), getGithubProfile()])
 
   const stats = {
     projects: projectsData.projects.length,
@@ -84,7 +84,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <ProjectsSection />
         <SkillsSection t={t} languages={languages} />
         <AboutSection t={t} />
-        <ContactSection t={t} />
+        <ContactSection t={t} profile={profile} />
       </main>
 
       <div className="relative z-10">
