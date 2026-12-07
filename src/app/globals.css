@@ -13,6 +13,12 @@
   --accent: #c084fc;
   --card-background: #0b0f19;
   --outline: #1e293b;
+
+  /* About illustration */
+  --ill-desk: #1e293b;
+  --ill-screen: #0b0f19;
+  --ill-frame: #334155;
+  --ill-dark: #475569;
 }
 
 html.light {
@@ -28,6 +34,11 @@ html.light {
   --accent: #a855f7;
   --card-background: #ffffff;
   --outline: #e2e8f0;
+
+  --ill-desk: #e6e6e6;
+  --ill-screen: #f2f2f2;
+  --ill-frame: #3f3d56;
+  --ill-dark: #2f2e41;
 }
 
 @theme inline {
@@ -47,6 +58,12 @@ html.light {
   --font-mono: var(--font-geist-mono);
   --font-outfit: var(--font-outfit);
 }
+
+.ill-desk { fill: var(--ill-desk); }
+.ill-screen { fill: var(--ill-screen); }
+.ill-frame { fill: var(--ill-frame); }
+.ill-dark { fill: var(--ill-dark); }
+.ill-accent { fill: var(--primary); }
 
 html {
   scroll-behavior: smooth;
