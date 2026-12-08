@@ -91,6 +91,12 @@ function ProjectCard({
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
+        {project.demoUrl && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-background/70 px-2.5 py-1 font-mono text-[11px] text-emerald-500 backdrop-blur">
+            <span aria-hidden="true" className="status-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            Live
+          </span>
+        )}
         <div className="absolute top-3 left-3 flex gap-2">
           {project.highlighted && (
             <span className="rounded-full bg-primary-darker px-3 py-1 font-mono text-[11px] text-white">
