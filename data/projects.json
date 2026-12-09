@@ -31,7 +31,7 @@
             "categories": ["web", "3d"],
             "technologies": ["Three.js", "JavaScript", "HTML"],
             "githubUrl": "https://github.com/Kilamper/StellarDive",
-            "demoUrl": "",
+            "demoUrl": "https://stellardive.vercel.app/",
             "downloadUrl": "",
             "highlighted": false,
             "thesis": false
